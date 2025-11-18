@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Track Order - TechShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e3e7f1 100%); min-height: 100vh; }
+        .top-bar { background: #1a1a2e; color: white; padding: 0.5rem 2rem; font-size: 0.9rem; display: flex; justify-content: space-between; }
+        .navbar { background: white; padding: 1.5rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 2rem; font-weight: 800; color: #667eea; text-decoration: none; }
+        .nav-center { display: flex; gap: 2.5rem; }
+        .nav-link { text-decoration: none; color: #333; font-weight: 600; transition: color 0.3s; padding: 0.5rem; }
+        .nav-link:hover { color: #667eea; }
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+        .page-header { text-align: center; padding: 3rem; background: white; border-radius: 20px; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .page-header h1 { font-size: 3rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .content { background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .track-form { max-width: 500px; margin: 2rem auto; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: #333; }
+        .form-group input { width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 1rem; transition: border 0.3s; }
+        .form-group input:focus { outline: none; border-color: #667eea; }
+        .btn-primary { width: 100%; padding: 1rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+        .status-box { background: #f0f4ff; padding: 2rem; border-radius: 15px; margin: 2rem 0; text-align: center; }
+        .status-steps { display: flex; justify-content: space-between; margin: 2rem 0; position: relative; }
+        .status-step { flex: 1; text-align: center; position: relative; z-index: 1; }
+        .status-step i { font-size: 2rem; color: #ddd; background: white; padding: 1rem; border-radius: 50%; border: 3px solid #ddd; }
+        .status-step.active i { color: #667eea; border-color: #667eea; }
+        .status-step.completed i { color: #10b981; border-color: #10b981; }
+        .status-label { margin-top: 0.5rem; font-size: 0.9rem; font-weight: 600; color: #666; }
+        .login-prompt { background: #fff9e6; border-left: 4px solid #fbbf24; padding: 1.5rem; border-radius: 12px; margin: 2rem 0; }
+        .login-prompt h3 { color: #f59e0b; margin-bottom: 0.5rem; }
+        .footer { background: #1a1a2e; color: white; padding: 3rem 2rem 1rem; margin-top: 3rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .footer-section h3 { margin-bottom: 1rem; color: #fbbf24; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.5rem; }
+        .footer-section a { color: white; text-decoration: none; transition: all 0.3s; display: inline-block; }
+        .footer-section a:hover { color: #fbbf24; text-decoration: underline; transform: translateX(5px); }
+        .footer-bottom { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: #999; }
+        .creator-credit { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem; text-align: center; color: white; font-weight: 600; margin-top: 1rem; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> <a href="tel:+254722633157" style="color: white; text-decoration: none;">+254 722 633 157</a></div>
+        <div><i class="fas fa-envelope"></i> <a href="mailto:support@techshop.com" style="color: white; text-decoration: none;">support@techshop.com</a></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-bolt"></i> TechShop</a>
+        <div class="nav-center">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/shop" class="nav-link">Shop</a>
+            <a href="/categories" class="nav-link">Categories</a>
+            <a href="/deals" class="nav-link">Deals</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-shipping-fast"></i> Track Your Order</h1>
+            <p style="font-size: 1.2rem; color: #666; margin-top: 0.5rem;">Enter your order details to track your shipment</p>
+        </div>
+
+        <div class="content">
+            <div class="login-prompt">
+                <h3><i class="fas fa-user-circle"></i> Already have an account?</h3>
+                <p style="color: #666;">Log in to view all your orders and track them easily</p>
+                <a href="/account" class="btn-primary" style="width: auto; display: inline-block; margin-top: 1rem; text-decoration: none;">
+                    <i class="fas fa-sign-in-alt"></i> Login to Your Account
+                </a>
+            </div>
+
+            <h3 style="text-align: center; margin: 2rem 0; color: #333;">Or Track as Guest</h3>
+
+            <form class="track-form" onsubmit="trackOrder(event)">
+                <div class="form-group">
+                    <label for="orderNumber"><i class="fas fa-hashtag"></i> Order Number</label>
+                    <input type="text" id="orderNumber" placeholder="e.g., ORD-123456" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" placeholder="email@example.com" required>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-search"></i> Track Order
+                </button>
+            </form>
+
+            <div class="status-box" style="display: none;" id="trackingResult">
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Order Status</h3>
+                <p style="color: #666; margin-bottom: 2rem;">Order #<span id="orderNum"></span></p>
+                
+                <div class="status-steps">
+                    <div class="status-step completed">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="status-label">Order Placed</div>
+                    </div>
+                    <div class="status-step completed">
+                        <i class="fas fa-box"></i>
+                        <div class="status-label">Processing</div>
+                    </div>
+                    <div class="status-step active">
+                        <i class="fas fa-truck"></i>
+                        <div class="status-label">In Transit</div>
+                    </div>
+                    <div class="status-step">
+                        <i class="fas fa-home"></i>
+                        <div class="status-label">Delivered</div>
+                    </div>
+                </div>
+
+                <p style="color: #10b981; font-weight: 600; margin-top: 2rem;">
+                    <i class="fas fa-info-circle"></i> Your order is on the way! Expected delivery: <span id="deliveryDate"></span>
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e0e0e0;">
+                <p style="color: #666; margin-bottom: 1rem;">Need help with your order?</p>
+                <a href="/contact" style="color: #667eea; text-decoration: none; font-weight: 600;">
+                    <i class="fas fa-headset"></i> Contact Customer Support
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About TechShop</h3>
+                <p style="color: #ccc; line-height: 1.6;">Your trusted destination for premium electronics. Powered by Triventa Tech Ltd's advanced AI technology.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/store-locator">Store Locator</a></li>
+                    <li><a href="/careers">Careers</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="/help">Help Center</a></li>
+                    <li><a href="/track-order">Track Order</a></li>
+                    <li><a href="/returns">Returns</a></li>
+                    <li><a href="/shipping">Shipping Info</a></li>
+                    <li><a href="/warranty">Warranty</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> <a href="tel:+254722633157" style="color: inherit; text-decoration: none;">+254 722 633 157</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:support@techshop.com" style="color: inherit; text-decoration: none;">support@techshop.com</a></li>
+                    <li><i class="fas fa-map-marker-alt"></i> <a href="https://maps.google.com/?q=MKU+Thika+General+Kago+Road" target="_blank" style="color: inherit; text-decoration: none;">MKU Thika, General Kago Road</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="creator-credit">
+            <i class="fas fa-code"></i> Developed by <strong>Bishar Aden</strong> - Mount Kenya University Student
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 TechShop. All rights reserved. | <a href="/about" style="color: #999;">Privacy Policy</a> | <a href="/about" style="color: #999;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        function trackOrder(e) {
+            e.preventDefault();
+            const orderNumber = document.getElementById('orderNumber').value;
+            const email = document.getElementById('email').value;
+            
+            // Simulate tracking (in production, this would call an API)
+            document.getElementById('orderNum').textContent = orderNumber;
+            
+            // Calculate delivery date (3 days from now)
+            const deliveryDate = new Date();
+            deliveryDate.setDate(deliveryDate.getDate() + 3);
+            document.getElementById('deliveryDate').textContent = deliveryDate.toLocaleDateString('en-US', { 
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+            });
+            
+            document.getElementById('trackingResult').style.display = 'block';
+            document.getElementById('trackingResult').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

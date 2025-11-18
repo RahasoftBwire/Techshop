@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Tech Blog - TechShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e3e7f1 100%); min-height: 100vh; }
+        .top-bar { background: #1a1a2e; color: white; padding: 0.5rem 2rem; font-size: 0.9rem; display: flex; justify-content: space-between; }
+        .navbar { background: white; padding: 1.5rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 2rem; font-weight: 800; color: #667eea; text-decoration: none; }
+        .nav-center { display: flex; gap: 2.5rem; }
+        .nav-link { text-decoration: none; color: #333; font-weight: 600; transition: color 0.3s; padding: 0.5rem; }
+        .nav-link:hover { color: #667eea; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .page-header { text-align: center; padding: 3rem; background: white; border-radius: 20px; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .page-header h1 { font-size: 3rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin: 2rem 0; }
+        .blog-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .blog-card:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+        .blog-image { width: 100%; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; }
+        .blog-content { padding: 2rem; }
+        .blog-meta { display: flex; gap: 1.5rem; color: #999; font-size: 0.9rem; margin-bottom: 1rem; }
+        .blog-title { font-size: 1.5rem; color: #1a1a2e; margin-bottom: 1rem; }
+        .blog-excerpt { color: #666; line-height: 1.6; margin-bottom: 1.5rem; }
+        .btn-primary { padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+        .footer { background: #1a1a2e; color: white; padding: 3rem 2rem 1rem; margin-top: 3rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .footer-section h3 { margin-bottom: 1rem; color: #fbbf24; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.5rem; }
+        .footer-section a { color: white; text-decoration: none; transition: all 0.3s; display: inline-block; }
+        .footer-section a:hover { color: #fbbf24; text-decoration: underline; transform: translateX(5px); }
+        .footer-bottom { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: #999; }
+        .creator-credit { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem; text-align: center; color: white; font-weight: 600; margin-top: 1rem; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> <a href="tel:+254722633157" style="color: white; text-decoration: none;">+254 722 633 157</a></div>
+        <div><i class="fas fa-envelope"></i> <a href="mailto:support@techshop.com" style="color: white; text-decoration: none;">support@techshop.com</a></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-bolt"></i> TechShop</a>
+        <div class="nav-center">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/shop" class="nav-link">Shop</a>
+            <a href="/categories" class="nav-link">Categories</a>
+            <a href="/deals" class="nav-link">Deals</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-newspaper"></i> Tech Blog</h1>
+            <p style="font-size: 1.2rem; color: #666; margin-top: 0.5rem;">Latest news, reviews, and tech insights</p>
+        </div>
+
+        <div class="blog-grid">
+            <div class="blog-card">
+                <div class="blog-image"><i class="fas fa-laptop"></i></div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 15, 2024</span>
+                        <span><i class="fas fa-user"></i> Admin</span>
+                    </div>
+                    <h3 class="blog-title">Top 10 Laptops for Students in 2024</h3>
+                    <p class="blog-excerpt">Finding the perfect laptop for your studies? We've compiled a comprehensive guide to the best student laptops that balance performance, portability, and price.</p>
+                    <a href="#" class="btn-primary">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image"><i class="fas fa-mobile-alt"></i></div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 12, 2024</span>
+                        <span><i class="fas fa-user"></i> Tech Team</span>
+                    </div>
+                    <h3 class="blog-title">5G vs 4G: Is It Time to Upgrade?</h3>
+                    <p class="blog-excerpt">Explore the differences between 5G and 4G networks. Learn whether upgrading to a 5G phone is worth it and what benefits you can expect.</p>
+                    <a href="#" class="btn-primary">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image"><i class="fas fa-gamepad"></i></div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 10, 2024</span>
+                        <span><i class="fas fa-user"></i> Gaming Expert</span>
+                    </div>
+                    <h3 class="blog-title">Building Your First Gaming PC: A Complete Guide</h3>
+                    <p class="blog-excerpt">Ready to build your own gaming rig? This comprehensive guide walks you through component selection, assembly, and optimization for the ultimate gaming experience.</p>
+                    <a href="#" class="btn-primary">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image"><i class="fas fa-headphones"></i></div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 8, 2024</span>
+                        <span><i class="fas fa-user"></i> Audio Team</span>
+                    </div>
+                    <h3 class="blog-title">Wireless vs Wired Headphones: Which is Better?</h3>
+                    <p class="blog-excerpt">The eternal debate continues. We break down the pros and cons of wireless and wired headphones to help you make the right choice for your needs.</p>
+                    <a href="#" class="btn-primary">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image"><i class="fas fa-robot"></i></div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 5, 2024</span>
+                        <span><i class="fas fa-user"></i> AI Team</span>
+                    </div>
+                    <h3 class="blog-title">How AI is Transforming E-Commerce</h3>
+                    <p class="blog-excerpt">Discover how artificial intelligence and machine learning are revolutionizing online shopping with personalized recommendations and intelligent chatbots.</p>
+                    <a href="#" class="btn-primary">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image"><i class="fas fa-shield-alt"></i></div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="fas fa-calendar"></i> Nov 3, 2024</span>
+                        <span><i class="fas fa-user"></i> Security Expert</span>
+                    </div>
+                    <h3 class="blog-title">Cybersecurity Tips for Online Shopping</h3>
+                    <p class="blog-excerpt">Stay safe while shopping online! Learn essential cybersecurity practices to protect your personal information and financial data from online threats.</p>
+                    <a href="#" class="btn-primary">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About TechShop</h3>
+                <p style="color: #ccc; line-height: 1.6;">Your trusted destination for premium electronics. Powered by Triventa Tech Ltd's advanced AI technology.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/store-locator">Store Locator</a></li>
+                    <li><a href="/careers">Careers</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="/help">Help Center</a></li>
+                    <li><a href="/track-order">Track Order</a></li>
+                    <li><a href="/returns">Returns</a></li>
+                    <li><a href="/shipping">Shipping Info</a></li>
+                    <li><a href="/warranty">Warranty</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> <a href="tel:+254722633157" style="color: inherit; text-decoration: none;">+254 722 633 157</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:support@techshop.com" style="color: inherit; text-decoration: none;">support@techshop.com</a></li>
+                    <li><i class="fas fa-map-marker-alt"></i> <a href="https://maps.google.com/?q=MKU+Thika+General+Kago+Road" target="_blank" style="color: inherit; text-decoration: none;">MKU Thika, General Kago Road</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="creator-credit">
+            <i class="fas fa-code"></i> Developed by <strong>Bishar Aden</strong> - Mount Kenya University Student
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 TechShop. All rights reserved. | <a href="/about" style="color: #999;">Privacy Policy</a> | <a href="/about" style="color: #999;">Terms of Service</a></p>
+        </div>
+    </footer>
+</body>
+</html>

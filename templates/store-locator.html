@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Store Locator - TechShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e3e7f1 100%); min-height: 100vh; }
+        .top-bar { background: #1a1a2e; color: white; padding: 0.5rem 2rem; font-size: 0.9rem; display: flex; justify-content: space-between; }
+        .navbar { background: white; padding: 1.5rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 2rem; font-weight: 800; color: #667eea; text-decoration: none; }
+        .nav-center { display: flex; gap: 2.5rem; }
+        .nav-link { text-decoration: none; color: #333; font-weight: 600; transition: color 0.3s; padding: 0.5rem; }
+        .nav-link:hover { color: #667eea; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .page-header { text-align: center; padding: 3rem; background: white; border-radius: 20px; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .page-header h1 { font-size: 3rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .content { background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 2rem; }
+        .store-card { background: #f8f9fa; padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem; border-left: 4px solid #667eea; }
+        .store-card h3 { color: #1a1a2e; margin-bottom: 1rem; }
+        .store-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .info-item { display: flex; align-items: start; gap: 0.5rem; color: #666; }
+        .info-item i { color: #667eea; margin-top: 0.25rem; }
+        .btn-primary { padding: 1rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+        .footer { background: #1a1a2e; color: white; padding: 3rem 2rem 1rem; margin-top: 3rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .footer-section h3 { margin-bottom: 1rem; color: #fbbf24; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.5rem; }
+        .footer-section a { color: white; text-decoration: none; transition: all 0.3s; display: inline-block; }
+        .footer-section a:hover { color: #fbbf24; text-decoration: underline; transform: translateX(5px); }
+        .footer-bottom { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: #999; }
+        .creator-credit { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem; text-align: center; color: white; font-weight: 600; margin-top: 1rem; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> <a href="tel:+254722633157" style="color: white; text-decoration: none;">+254 722 633 157</a></div>
+        <div><i class="fas fa-envelope"></i> <a href="mailto:support@techshop.com" style="color: white; text-decoration: none;">support@techshop.com</a></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-bolt"></i> TechShop</a>
+        <div class="nav-center">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/shop" class="nav-link">Shop</a>
+            <a href="/categories" class="nav-link">Categories</a>
+            <a href="/deals" class="nav-link">Deals</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-map-marker-alt"></i> Store Locator</h1>
+            <p style="font-size: 1.2rem; color: #666; margin-top: 0.5rem;">Find a TechShop near you</p>
+        </div>
+
+        <div class="content">
+            <div class="store-card">
+                <h3><i class="fas fa-store"></i> TechShop - Thika Branch (Main Location)</h3>
+                <div class="store-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address:</strong><br>
+                            MKU Thika, General Kago Road<br>
+                            Thika, Kenya
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            <a href="tel:+254722633157" style="color: #667eea; text-decoration: none;">+254 722 633 157</a>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Hours:</strong><br>
+                            Mon-Fri: 8AM - 8PM<br>
+                            Sat-Sun: 9AM - 6PM
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <a href="https://maps.google.com/?q=MKU+Thika+General+Kago+Road" target="_blank" class="btn-primary">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+
+            <div class="store-card">
+                <h3><i class="fas fa-store"></i> TechShop - Nairobi CBD</h3>
+                <div class="store-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address:</strong><br>
+                            Kimathi Street, Nairobi CBD<br>
+                            Nairobi, Kenya
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            <a href="tel:+254722633158" style="color: #667eea; text-decoration: none;">+254 722 633 158</a>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Hours:</strong><br>
+                            Mon-Sat: 8AM - 9PM<br>
+                            Sunday: 10AM - 6PM
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <a href="https://maps.google.com/?q=Kimathi+Street+Nairobi" target="_blank" class="btn-primary">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+
+            <div class="store-card">
+                <h3><i class="fas fa-store"></i> TechShop - Westlands</h3>
+                <div class="store-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Address:</strong><br>
+                            Sarit Centre, Westlands<br>
+                            Nairobi, Kenya
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone:</strong><br>
+                            <a href="tel:+254722633159" style="color: #667eea; text-decoration: none;">+254 722 633 159</a>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Hours:</strong><br>
+                            Mon-Sun: 9AM - 9PM
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <a href="https://maps.google.com/?q=Sarit+Centre+Westlands+Nairobi" target="_blank" class="btn-primary">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: #f0f4ff; border-radius: 15px;">
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Can't find a store near you?</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">Shop online and enjoy free delivery on orders over $50</p>
+                <a href="/shop" class="btn-primary"><i class="fas fa-shopping-cart"></i> Shop Online</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About TechShop</h3>
+                <p style="color: #ccc; line-height: 1.6;">Your trusted destination for premium electronics. Powered by Triventa Tech Ltd's advanced AI technology.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/store-locator">Store Locator</a></li>
+                    <li><a href="/careers">Careers</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="/help">Help Center</a></li>
+                    <li><a href="/track-order">Track Order</a></li>
+                    <li><a href="/returns">Returns</a></li>
+                    <li><a href="/shipping">Shipping Info</a></li>
+                    <li><a href="/warranty">Warranty</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> <a href="tel:+254722633157" style="color: inherit; text-decoration: none;">+254 722 633 157</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:support@techshop.com" style="color: inherit; text-decoration: none;">support@techshop.com</a></li>
+                    <li><i class="fas fa-map-marker-alt"></i> <a href="https://maps.google.com/?q=MKU+Thika+General+Kago+Road" target="_blank" style="color: inherit; text-decoration: none;">MKU Thika, General Kago Road</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="creator-credit">
+            <i class="fas fa-code"></i> Developed by <strong>Bishar Aden</strong> - Mount Kenya University Student
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 TechShop. All rights reserved. | <a href="/about" style="color: #999;">Privacy Policy</a> | <a href="/about" style="color: #999;">Terms of Service</a></p>
+        </div>
+    </footer>
+</body>
+</html>

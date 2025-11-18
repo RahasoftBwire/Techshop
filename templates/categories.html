@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - TechShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3e7f1 100%);
+            min-height: 100vh;
+        }
+        .top-bar {
+            background: #1a1a2e;
+            color: white;
+            padding: 0.5rem 2rem;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .navbar {
+            background: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #667eea;
+            text-decoration: none;
+        }
+        .nav-center { display: flex; gap: 2.5rem; }
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active { color: #667eea; }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .page-header {
+            text-align: center;
+            padding: 3rem 0;
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+        }
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .category-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        .category-count {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        .view-btn {
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .view-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> +1 (555) 123-4567 | <i class="fas fa-envelope"></i> support@techshop.com</div>
+        <div><i class="fas fa-truck"></i> Free Shipping on Orders Over $50</div>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-bolt"></i> TechShop</a>
+        <div class="nav-center">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/shop" class="nav-link">Shop</a>
+            <a href="/categories" class="nav-link active">Categories</a>
+            <a href="/deals" class="nav-link">Deals</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-th-large"></i> Browse by Category</h1>
+            <p style="font-size: 1.2rem; color: #666; margin-top: 0.5rem;">Find exactly what you're looking for</p>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid">
+            <div class="category-card" onclick="viewCategory('Laptops')">
+                <div class="category-icon"><i class="fas fa-laptop"></i></div>
+                <div class="category-name">Laptops</div>
+                <div class="category-count" id="count-laptops">Loading...</div>
+                <button class="view-btn">View Products</button>
+            </div>
+
+            <div class="category-card" onclick="viewCategory('Smartphones')">
+                <div class="category-icon"><i class="fas fa-mobile-alt"></i></div>
+                <div class="category-name">Smartphones</div>
+                <div class="category-count" id="count-smartphones">Loading...</div>
+                <button class="view-btn">View Products</button>
+            </div>
+
+            <div class="category-card" onclick="viewCategory('Tablets')">
+                <div class="category-icon"><i class="fas fa-tablet-alt"></i></div>
+                <div class="category-name">Tablets</div>
+                <div class="category-count" id="count-tablets">Loading...</div>
+                <button class="view-btn">View Products</button>
+            </div>
+
+            <div class="category-card" onclick="viewCategory('Accessories')">
+                <div class="category-icon"><i class="fas fa-headphones"></i></div>
+                <div class="category-name">Accessories</div>
+                <div class="category-count" id="count-accessories">Loading...</div>
+                <button class="view-btn">View Products</button>
+            </div>
+
+            <div class="category-card" onclick="viewCategory('Monitors')">
+                <div class="category-icon"><i class="fas fa-desktop"></i></div>
+                <div class="category-name">Monitors</div>
+                <div class="category-count" id="count-monitors">Loading...</div>
+                <button class="view-btn">View Products</button>
+            </div>
+
+            <div class="category-card" onclick="window.location.href='/shop'">
+                <div class="category-icon"><i class="fas fa-th"></i></div>
+                <div class="category-name">All Products</div>
+                <div class="category-count" id="count-all">Loading...</div>
+                <button class="view-btn">View All</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        fetch('/api/products')
+            .then(response => response.json())
+            .then(products => {
+                const categories = {};
+                products.forEach(p => {
+                    categories[p.category] = (categories[p.category] || 0) + 1;
+                });
+                
+                document.getElementById('count-laptops').textContent = 
+                    (categories['Laptops'] || 0) + ' Products';
+                document.getElementById('count-smartphones').textContent = 
+                    (categories['Smartphones'] || 0) + ' Products';
+                document.getElementById('count-tablets').textContent = 
+                    (categories['Tablets'] || 0) + ' Products';
+                document.getElementById('count-accessories').textContent = 
+                    (categories['Accessories'] || 0) + ' Products';
+                document.getElementById('count-monitors').textContent = 
+                    (categories['Monitors'] || 0) + ' Products';
+                document.getElementById('count-all').textContent = 
+                    products.length + ' Products';
+            });
+
+        function viewCategory(category) {
+            window.location.href = `/shop?category=${encodeURIComponent(category)}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Help Center - TechShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e3e7f1 100%); min-height: 100vh; }
+        .top-bar { background: #1a1a2e; color: white; padding: 0.5rem 2rem; font-size: 0.9rem; display: flex; justify-content: space-between; }
+        .navbar { background: white; padding: 1.5rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 2rem; font-weight: 800; color: #667eea; text-decoration: none; }
+        .nav-center { display: flex; gap: 2.5rem; }
+        .nav-link { text-decoration: none; color: #333; font-weight: 600; transition: color 0.3s; padding: 0.5rem; }
+        .nav-link:hover { color: #667eea; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .page-header { text-align: center; padding: 3rem; background: white; border-radius: 20px; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .page-header h1 { font-size: 3rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .content { background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 2rem; }
+        .faq-section { margin: 2rem 0; }
+        .faq-item { background: #f8f9fa; padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border-left: 4px solid #667eea; }
+        .faq-question { font-size: 1.2rem; font-weight: 700; color: #1a1a2e; margin-bottom: 0.5rem; }
+        .faq-answer { color: #666; line-height: 1.6; }
+        .help-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2rem 0; }
+        .help-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 15px; text-align: center; transition: transform 0.3s; cursor: pointer; }
+        .help-card:hover { transform: translateY(-5px); }
+        .help-card i { font-size: 3rem; margin-bottom: 1rem; }
+        .help-card h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .contact-box { background: #f0f4ff; padding: 2rem; border-radius: 15px; text-align: center; margin: 2rem 0; }
+        .contact-box h3 { color: #667eea; margin-bottom: 1rem; }
+        .btn-primary { padding: 1rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+        .footer { background: #1a1a2e; color: white; padding: 3rem 2rem 1rem; margin-top: 3rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .footer-section h3 { margin-bottom: 1rem; color: #fbbf24; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.5rem; }
+        .footer-section a { color: white; text-decoration: none; transition: all 0.3s; display: inline-block; }
+        .footer-section a:hover { color: #fbbf24; text-decoration: underline; transform: translateX(5px); }
+        .footer-bottom { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: #999; }
+        .creator-credit { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem; text-align: center; color: white; font-weight: 600; margin-top: 1rem; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> <a href="tel:+254722633157" style="color: white; text-decoration: none;">+254 722 633 157</a></div>
+        <div><i class="fas fa-envelope"></i> <a href="mailto:support@techshop.com" style="color: white; text-decoration: none;">support@techshop.com</a></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-bolt"></i> TechShop</a>
+        <div class="nav-center">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/shop" class="nav-link">Shop</a>
+            <a href="/categories" class="nav-link">Categories</a>
+            <a href="/deals" class="nav-link">Deals</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-question-circle"></i> Help Center</h1>
+            <p style="font-size: 1.2rem; color: #666; margin-top: 0.5rem;">Find answers to common questions</p>
+        </div>
+
+        <div class="help-grid">
+            <div class="help-card" onclick="window.location.href='/track-order'">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Track Order</h3>
+                <p>Check your order status</p>
+            </div>
+            <div class="help-card" onclick="window.location.href='/returns'">
+                <i class="fas fa-undo-alt"></i>
+                <h3>Returns</h3>
+                <p>Return or exchange items</p>
+            </div>
+            <div class="help-card" onclick="window.location.href='/shipping'">
+                <i class="fas fa-truck"></i>
+                <h3>Shipping Info</h3>
+                <p>Delivery times & costs</p>
+            </div>
+            <div class="help-card" onclick="window.location.href='/warranty'">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Warranty</h3>
+                <p>Product warranties</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <h2 style="color: #1a1a2e; margin-bottom: 1.5rem;">Frequently Asked Questions</h2>
+            
+            <div class="faq-section">
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-chevron-right"></i> How do I place an order?</div>
+                    <div class="faq-answer">Browse our products, add items to your cart, and proceed to checkout. You'll need to create an account or log in to complete your purchase.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-chevron-right"></i> What payment methods do you accept?</div>
+                    <div class="faq-answer">We accept all major credit cards (Visa, Mastercard, Amex), PayPal, Apple Pay, and Google Pay. All transactions are secure and encrypted.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-chevron-right"></i> How long does shipping take?</div>
+                    <div class="faq-answer">Standard shipping takes 3-5 business days. Express shipping (1-2 days) is available at checkout. Free shipping on orders over $50!</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-chevron-right"></i> Can I cancel or modify my order?</div>
+                    <div class="faq-answer">You can cancel or modify your order within 24 hours of placing it. Contact our support team immediately if you need to make changes.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-chevron-right"></i> What is your return policy?</div>
+                    <div class="faq-answer">We offer a 30-day return policy on most items. Products must be in original condition with all packaging. See our Returns page for details.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-chevron-right"></i> Do you offer warranties?</div>
+                    <div class="faq-answer">All products come with manufacturer warranties. Extended warranty options are available at checkout for select items.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-chevron-right"></i> How can I track my order?</div>
+                    <div class="faq-answer">Log into your account and visit the "Track Order" page. You'll also receive tracking information via email once your order ships.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-chevron-right"></i> Are your products authentic?</div>
+                    <div class="faq-answer">Yes! We only sell 100% authentic products directly from authorized distributors and manufacturers.</div>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <h3><i class="fas fa-headset"></i> Still Need Help?</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">Our support team is available 24/7 to assist you</p>
+                <a href="/contact" class="btn-primary"><i class="fas fa-envelope"></i> Contact Support</a>
+                <span style="margin: 0 1rem;">or</span>
+                <a href="tel:+254722633157" class="btn-primary"><i class="fas fa-phone"></i> Call Now</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About TechShop</h3>
+                <p style="color: #ccc; line-height: 1.6;">Your trusted destination for premium electronics. Powered by Triventa Tech Ltd's advanced AI technology.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/store-locator">Store Locator</a></li>
+                    <li><a href="/careers">Careers</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="/help">Help Center</a></li>
+                    <li><a href="/track-order">Track Order</a></li>
+                    <li><a href="/returns">Returns</a></li>
+                    <li><a href="/shipping">Shipping Info</a></li>
+                    <li><a href="/warranty">Warranty</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> <a href="tel:+254722633157" style="color: inherit; text-decoration: none;">+254 722 633 157</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:support@techshop.com" style="color: inherit; text-decoration: none;">support@techshop.com</a></li>
+                    <li><i class="fas fa-map-marker-alt"></i> <a href="https://maps.google.com/?q=MKU+Thika+General+Kago+Road" target="_blank" style="color: inherit; text-decoration: none;">MKU Thika, General Kago Road</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="creator-credit">
+            <i class="fas fa-code"></i> Developed by <strong>Bishar Aden</strong> - Mount Kenya University Student
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 TechShop. All rights reserved. | <a href="/about" style="color: #999;">Privacy Policy</a> | <a href="/about" style="color: #999;">Terms of Service</a></p>
+        </div>
+    </footer>
+</body>
+</html>

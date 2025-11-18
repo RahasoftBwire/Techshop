@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TechShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e3e7f1 100%); min-height: 100vh; }
+        .top-bar { background: #1a1a2e; color: white; padding: 0.5rem 2rem; font-size: 0.9rem; display: flex; justify-content: space-between; }
+        .navbar { background: white; padding: 1.5rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 2rem; font-weight: 800; color: #667eea; text-decoration: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .page-header { text-align: center; padding: 2rem; background: white; border-radius: 20px; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .page-header h1 { font-size: 3rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .checkout-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+        .checkout-section { background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 2rem; }
+        .checkout-section h2 { color: #1a1a2e; margin-bottom: 1.5rem; font-size: 1.8rem; padding-bottom: 1rem; border-bottom: 2px solid #e3e7f1; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333; }
+        .form-control { width: 100%; padding: 0.75rem; border: 2px solid #e3e7f1; border-radius: 10px; font-size: 1rem; transition: all 0.3s; }
+        .form-control:focus { outline: none; border-color: #667eea; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .order-summary { position: sticky; top: 100px; }
+        .summary-item { display: flex; justify-content: space-between; padding: 0.75rem 0; font-size: 1.1rem; }
+        .summary-item.total { border-top: 2px solid #e3e7f1; margin-top: 1rem; padding-top: 1rem; font-size: 1.5rem; font-weight: 700; color: #667eea; }
+        .btn-primary { width: 100%; padding: 1.25rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; font-size: 1.2rem; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 1.5rem; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(102,126,234,0.4); }
+        .cart-item { display: flex; gap: 1rem; padding: 1rem; background: #f5f7fa; border-radius: 10px; margin-bottom: 1rem; }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+        @media (max-width: 768px) {
+            .checkout-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> +1 (555) 123-4567 | <i class="fas fa-envelope"></i> support@techshop.com</div>
+        <div><i class="fas fa-truck"></i> Free Shipping on Orders Over $50</div>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-bolt"></i> TechShop</a>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-lock"></i> Secure Checkout</h1>
+            <p style="font-size: 1.1rem; color: #666; margin-top: 0.5rem;">Complete your purchase securely</p>
+        </div>
+
+        <div class="checkout-grid">
+            <div>
+                <div class="checkout-section">
+                    <h2><i class="fas fa-user"></i> Contact Information</h2>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-control" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" class="form-control" placeholder="+1 (555) 123-4567" required>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2><i class="fas fa-shipping-fast"></i> Shipping Address</h2>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" class="form-control" placeholder="123 Main Street" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" class="form-control" placeholder="New York" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Zip Code</label>
+                            <input type="text" class="form-control" placeholder="10001" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>State</label>
+                            <input type="text" class="form-control" placeholder="NY" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input type="text" class="form-control" value="United States" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2><i class="fas fa-credit-card"></i> Payment Method</h2>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" class="form-control" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" class="form-control" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" class="form-control" placeholder="123" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" class="form-control" placeholder="John Doe" required>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="checkout-section order-summary">
+                    <h2><i class="fas fa-list"></i> Order Summary</h2>
+                    <div id="orderItems"></div>
+                    <div id="orderSummary"></div>
+                    <button class="btn-primary" onclick="placeOrder()">
+                        <i class="fas fa-check-circle"></i> Place Order
+                    </button>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <a href="/cart" style="color: #667eea; text-decoration: none; font-weight: 600;">
+                            <i class="fas fa-arrow-left"></i> Back to Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        
+        if (cart.length === 0) {
+            window.location.href = '/cart';
+        }
+
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const shipping = subtotal > 50 ? 0 : 10;
+        const tax = subtotal * 0.08;
+        const total = subtotal + shipping + tax;
+
+        document.getElementById('orderItems').innerHTML = cart.map(item => `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
+                <div style="flex: 1;">
+                    <div style="font-weight: 600; color: #1a1a2e;">${item.name}</div>
+                    <div style="color: #666;">Qty: ${item.quantity}</div>
+                </div>
+                <div style="font-weight: 700; color: #667eea;">$${(item.price * item.quantity).toFixed(2)}</div>
+            </div>
+        `).join('');
+
+        document.getElementById('orderSummary').innerHTML = `
+            <div class="summary-item">
+                <span>Subtotal:</span>
+                <span>$${subtotal.toFixed(2)}</span>
+            </div>
+            <div class="summary-item">
+                <span>Shipping:</span>
+                <span>${shipping === 0 ? 'FREE' : '$' + shipping.toFixed(2)}</span>
+            </div>
+            <div class="summary-item">
+                <span>Tax:</span>
+                <span>$${tax.toFixed(2)}</span>
+            </div>
+            <div class="summary-item total">
+                <span>Total:</span>
+                <span>$${total.toFixed(2)}</span>
+            </div>
+        `;
+
+        function placeOrder() {
+            if (confirm('Place order for $' + total.toFixed(2) + '?')) {
+                localStorage.removeItem('cart');
+                alert('🎉 Order placed successfully! Thank you for shopping with TechShop!');
+                window.location.href = '/';
+            }
+        }
+    </script>
+</body>
+</html>

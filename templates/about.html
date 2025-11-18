@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - TechShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e3e7f1 100%); min-height: 100vh; }
+        .top-bar { background: #1a1a2e; color: white; padding: 0.5rem 2rem; font-size: 0.9rem; display: flex; justify-content: space-between; }
+        .navbar { background: white; padding: 1.5rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 2rem; font-weight: 800; color: #667eea; text-decoration: none; }
+        .nav-center { display: flex; gap: 2.5rem; }
+        .nav-link { text-decoration: none; color: #333; font-weight: 600; transition: color 0.3s; }
+        .nav-link:hover, .nav-link.active { color: #667eea; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .page-header { text-align: center; padding: 3rem; background: white; border-radius: 20px; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .page-header h1 { font-size: 3rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .content { background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 2rem; line-height: 1.8; }
+        .content h2 { color: #1a1a2e; margin: 2rem 0 1rem; font-size: 2rem; }
+        .content p { color: #666; font-size: 1.1rem; margin-bottom: 1rem; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2rem 0; }
+        .feature-card { background: #f5f7fa; padding: 2rem; border-radius: 15px; text-align: center; }
+        .feature-icon { font-size: 3rem; color: #667eea; margin-bottom: 1rem; }
+        .feature-title { font-size: 1.3rem; font-weight: 700; color: #1a1a2e; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> +1 (555) 123-4567 | <i class="fas fa-envelope"></i> support@techshop.com</div>
+        <div><i class="fas fa-truck"></i> Free Shipping on Orders Over $50</div>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-bolt"></i> TechShop</a>
+        <div class="nav-center">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/shop" class="nav-link">Shop</a>
+            <a href="/categories" class="nav-link">Categories</a>
+            <a href="/deals" class="nav-link">Deals</a>
+            <a href="/about" class="nav-link active">About</a>
+            <a href="/contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-info-circle"></i> About TechShop</h1>
+            <p style="font-size: 1.2rem; color: #666; margin-top: 0.5rem;">Your trusted partner in premium electronics</p>
+        </div>
+
+        <div class="content">
+            <h2>Who We Are</h2>
+            <p>Welcome to TechShop, your one-stop destination for cutting-edge electronics and technology products. Since our founding, we've been committed to bringing you the latest and greatest in consumer electronics at competitive prices.</p>
+            
+            <p>We believe that technology should be accessible to everyone. That's why we carefully curate our product selection to ensure we're offering only the best brands and the most innovative products on the market.</p>
+
+            <h2>What Makes Us Different</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="feature-title">Quality Guaranteed</div>
+                    <p>100% authentic products with manufacturer warranty</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <div class="feature-title">Fast Shipping</div>
+                    <p>Free shipping on orders over $50, delivered in 2-3 days</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <div class="feature-title">24/7 Support</div>
+                    <p>Expert customer support always ready to help</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-undo-alt"></i></div>
+                    <div class="feature-title">Easy Returns</div>
+                    <p>30-day return policy with no questions asked</p>
+                </div>
+            </div>
+
+            <h2>Our Mission</h2>
+            <p>Our mission is simple: to provide exceptional shopping experiences by offering premium electronics at great prices, backed by outstanding customer service. We're powered by advanced AI technology to help you find exactly what you need.</p>
+
+            <h2>Join Our Community</h2>
+            <p>Join thousands of satisfied customers who trust TechShop for their electronics needs. Whether you're a tech enthusiast, a professional, or just looking for your next device, we're here to help you make the right choice.</p>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="/shop" style="padding: 1rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s;">
+                    <i class="fas fa-store"></i> Start Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

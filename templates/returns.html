@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Returns & Exchanges - TechShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e3e7f1 100%); min-height: 100vh; }
+        .top-bar { background: #1a1a2e; color: white; padding: 0.5rem 2rem; font-size: 0.9rem; display: flex; justify-content: space-between; }
+        .navbar { background: white; padding: 1.5rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 2rem; font-weight: 800; color: #667eea; text-decoration: none; }
+        .nav-center { display: flex; gap: 2.5rem; }
+        .nav-link { text-decoration: none; color: #333; font-weight: 600; transition: color 0.3s; padding: 0.5rem; }
+        .nav-link:hover { color: #667eea; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .page-header { text-align: center; padding: 3rem; background: white; border-radius: 20px; margin-bottom: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        .page-header h1 { font-size: 3rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .content { background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .policy-section { margin: 2rem 0; padding: 1.5rem; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #667eea; }
+        .policy-section h3 { color: #1a1a2e; margin-bottom: 1rem; }
+        .policy-section ul { margin-left: 1.5rem; line-height: 1.8; color: #666; }
+        .policy-section ul li { margin-bottom: 0.5rem; }
+        .highlight-box { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 15px; text-align: center; margin: 2rem 0; }
+        .highlight-box h2 { margin-bottom: 0.5rem; }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .step-card { background: #f0f4ff; padding: 1.5rem; border-radius: 12px; text-align: center; }
+        .step-card i { font-size: 2.5rem; color: #667eea; margin-bottom: 1rem; }
+        .step-card h4 { color: #1a1a2e; margin-bottom: 0.5rem; }
+        .btn-primary { padding: 1rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+        .footer { background: #1a1a2e; color: white; padding: 3rem 2rem 1rem; margin-top: 3rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .footer-section h3 { margin-bottom: 1rem; color: #fbbf24; }
+        .footer-section ul { list-style: none; }
+        .footer-section ul li { margin-bottom: 0.5rem; }
+        .footer-section a { color: white; text-decoration: none; transition: all 0.3s; display: inline-block; }
+        .footer-section a:hover { color: #fbbf24; text-decoration: underline; transform: translateX(5px); }
+        .footer-bottom { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: #999; }
+        .creator-credit { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1rem; text-align: center; color: white; font-weight: 600; margin-top: 1rem; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> <a href="tel:+254722633157" style="color: white; text-decoration: none;">+254 722 633 157</a></div>
+        <div><i class="fas fa-envelope"></i> <a href="mailto:support@techshop.com" style="color: white; text-decoration: none;">support@techshop.com</a></div>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-bolt"></i> TechShop</a>
+        <div class="nav-center">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/shop" class="nav-link">Shop</a>
+            <a href="/categories" class="nav-link">Categories</a>
+            <a href="/deals" class="nav-link">Deals</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-undo-alt"></i> Returns & Exchanges</h1>
+            <p style="font-size: 1.2rem; color: #666; margin-top: 0.5rem;">Easy returns within 30 days</p>
+        </div>
+
+        <div class="content">
+            <div class="highlight-box">
+                <h2><i class="fas fa-shield-alt"></i> 30-Day Money-Back Guarantee</h2>
+                <p>Not satisfied? Return any product within 30 days for a full refund. No questions asked!</p>
+            </div>
+
+            <h2 style="color: #1a1a2e; margin: 2rem 0 1rem;">How to Return an Item</h2>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <i class="fas fa-user-circle"></i>
+                    <h4>Step 1: Login</h4>
+                    <p style="color: #666; font-size: 0.9rem;">Log into your account</p>
+                </div>
+                <div class="step-card">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h4>Step 2: Request</h4>
+                    <p style="color: #666; font-size: 0.9rem;">Submit return request</p>
+                </div>
+                <div class="step-card">
+                    <i class="fas fa-box"></i>
+                    <h4>Step 3: Pack</h4>
+                    <p style="color: #666; font-size: 0.9rem;">Pack item securely</p>
+                </div>
+                <div class="step-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h4>Step 4: Ship</h4>
+                    <p style="color: #666; font-size: 0.9rem;">Send it back to us</p>
+                </div>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fas fa-check-circle"></i> Return Policy</h3>
+                <ul>
+                    <li><strong>30-day return window</strong> from delivery date</li>
+                    <li>Items must be in <strong>original condition</strong> with all packaging</li>
+                    <li>Include all accessories, manuals, and documentation</li>
+                    <li>Product must be unused and undamaged</li>
+                    <li><strong>Free return shipping</strong> on defective items</li>
+                    <li>Returns processed within 5-7 business days</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fas fa-exchange-alt"></i> Exchanges</h3>
+                <ul>
+                    <li>Exchange for same product (different color/size) - <strong>Free</strong></li>
+                    <li>Exchange for different product - Subject to price difference</li>
+                    <li>Exchanges processed faster than returns</li>
+                    <li>Contact support to arrange an exchange</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fas fa-ban"></i> Non-Returnable Items</h3>
+                <ul>
+                    <li>Opened software or digital products</li>
+                    <li>Personal care items (for hygiene reasons)</li>
+                    <li>Gift cards and downloadable content</li>
+                    <li>Items marked as "Final Sale"</li>
+                </ul>
+            </div>
+
+            <div class="policy-section">
+                <h3><i class="fas fa-money-bill-wave"></i> Refund Process</h3>
+                <ul>
+                    <li>Refunds issued to original payment method</li>
+                    <li>Processing time: 5-7 business days after receipt</li>
+                    <li>Bank may take additional 3-5 days to post refund</li>
+                    <li>Email notification sent once refund is processed</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e0e0e0;">
+                <h3 style="color: #667eea; margin-bottom: 1rem;">Ready to start a return?</h3>
+                <a href="/account" class="btn-primary" style="margin-right: 1rem;">
+                    <i class="fas fa-sign-in-alt"></i> Login to Your Account
+                </a>
+                <a href="/contact" class="btn-primary">
+                    <i class="fas fa-headset"></i> Contact Support
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About TechShop</h3>
+                <p style="color: #ccc; line-height: 1.6;">Your trusted destination for premium electronics. Powered by Triventa Tech Ltd's advanced AI technology.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/store-locator">Store Locator</a></li>
+                    <li><a href="/careers">Careers</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="/help">Help Center</a></li>
+                    <li><a href="/track-order">Track Order</a></li>
+                    <li><a href="/returns">Returns</a></li>
+                    <li><a href="/shipping">Shipping Info</a></li>
+                    <li><a href="/warranty">Warranty</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> <a href="tel:+254722633157" style="color: inherit; text-decoration: none;">+254 722 633 157</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:support@techshop.com" style="color: inherit; text-decoration: none;">support@techshop.com</a></li>
+                    <li><i class="fas fa-map-marker-alt"></i> <a href="https://maps.google.com/?q=MKU+Thika+General+Kago+Road" target="_blank" style="color: inherit; text-decoration: none;">MKU Thika, General Kago Road</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="creator-credit">
+            <i class="fas fa-code"></i> Developed by <strong>Bishar Aden</strong> - Mount Kenya University Student
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 TechShop. All rights reserved. | <a href="/about" style="color: #999;">Privacy Policy</a> | <a href="/about" style="color: #999;">Terms of Service</a></p>
+        </div>
+    </footer>
+</body>
+</html>

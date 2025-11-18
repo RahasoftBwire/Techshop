@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - TechShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #e3e7f1 100%); min-height: 100vh; }
+        .top-bar { background: #1a1a2e; color: white; padding: 0.5rem 2rem; font-size: 0.9rem; display: flex; justify-content: space-between; }
+        .navbar { background: white; padding: 1.5rem 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 2rem; font-weight: 800; color: #667eea; text-decoration: none; }
+        .nav-center { display: flex; gap: 2.5rem; }
+        .nav-link { text-decoration: none; color: #333; font-weight: 600; transition: color 0.3s; }
+        .nav-link:hover { color: #667eea; }
+        .icon-btn { background: none; border: none; font-size: 1.5rem; color: #333; cursor: pointer; position: relative; }
+        .cart-badge { position: absolute; top: -8px; right: -8px; background: #ef4444; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        .product-detail { background: white; border-radius: 20px; padding: 3rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .product-image { width: 100%; height: 500px; object-fit: cover; border-radius: 15px; }
+        .product-category { color: #667eea; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .product-title { font-size: 2.5rem; font-weight: 700; color: #1a1a2e; margin: 1rem 0; }
+        .product-brand { font-size: 1.2rem; color: #666; margin-bottom: 1rem; }
+        .rating { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0; font-size: 1.2rem; }
+        .product-price { font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 1.5rem 0; }
+        .product-description { font-size: 1.1rem; color: #666; line-height: 1.8; margin: 1.5rem 0; }
+        .product-specs { background: #f5f7fa; padding: 1.5rem; border-radius: 15px; margin: 1.5rem 0; }
+        .product-specs h3 { color: #1a1a2e; margin-bottom: 1rem; font-size: 1.5rem; }
+        .spec-item { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #e3e7f1; }
+        .spec-item:last-child { border-bottom: none; }
+        .spec-label { font-weight: 600; color: #333; }
+        .spec-value { color: #666; }
+        .stock-status { display: inline-block; padding: 0.5rem 1rem; background: #10b981; color: white; border-radius: 8px; font-weight: 600; margin: 1rem 0; }
+        .quantity-selector { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; }
+        .qty-btn { width: 40px; height: 40px; border: 2px solid #667eea; background: white; color: #667eea; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 1.2rem; transition: all 0.3s; }
+        .qty-btn:hover { background: #667eea; color: white; }
+        .qty-display { font-size: 1.5rem; font-weight: 600; min-width: 40px; text-align: center; }
+        .action-buttons { display: flex; gap: 1rem; margin-top: 2rem; }
+        .btn-primary { flex: 1; padding: 1.25rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; font-size: 1.2rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+        .btn-secondary { flex: 1; padding: 1.25rem; background: white; color: #667eea; border: 2px solid #667eea; border-radius: 12px; font-size: 1.2rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-secondary:hover { background: #667eea; color: white; }
+        .back-link { display: inline-block; color: #667eea; text-decoration: none; font-weight: 600; margin-bottom: 1rem; }
+        @media (max-width: 768px) {
+            .product-detail { grid-template-columns: 1fr; gap: 2rem; }
+            .action-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div><i class="fas fa-phone"></i> +1 (555) 123-4567 | <i class="fas fa-envelope"></i> support@techshop.com</div>
+        <div><i class="fas fa-truck"></i> Free Shipping on Orders Over $50</div>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="logo"><i class="fas fa-bolt"></i> TechShop</a>
+        <div class="nav-center">
+            <a href="/" class="nav-link">Home</a>
+            <a href="/shop" class="nav-link">Shop</a>
+            <a href="/categories" class="nav-link">Categories</a>
+            <a href="/deals" class="nav-link">Deals</a>
+            <a href="/about" class="nav-link">About</a>
+            <a href="/contact" class="nav-link">Contact</a>
+        </div>
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+            <button class="icon-btn" onclick="window.location.href='/account'">
+                <i class="fas fa-user"></i>
+            </button>
+            <button class="icon-btn" onclick="window.location.href='/cart'">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="/shop" class="back-link"><i class="fas fa-arrow-left"></i> Back to Shop</a>
+        <div id="productContainer">
+            <div style="text-align: center; padding: 4rem;">
+                <div style="font-size: 2rem; color: #667eea;">Loading product...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        let quantity = 1;
+        let currentProduct = null;
+        updateCartCount();
+
+        const pathParts = window.location.pathname.split('/');
+        const productId = pathParts[pathParts.length - 1];
+
+        fetch(`/api/products/${productId}`)
+            .then(response => response.json())
+            .then(product => {
+                currentProduct = product;
+                displayProduct(product);
+            })
+            .catch(error => {
+                document.getElementById('productContainer').innerHTML = 
+                    '<div style="text-align: center; padding: 4rem;"><div style="font-size: 1.5rem; color: #ef4444;">Product not found</div></div>';
+            });
+
+        function displayProduct(p) {
+            const specs = p.specifications || {};
+            document.getElementById('productContainer').innerHTML = `
+                <div class="product-detail">
+                    <div>
+                        <img src="${p.image_url}" alt="${p.name}" class="product-image">
+                    </div>
+                    <div>
+                        <div class="product-category">${p.category}</div>
+                        <h1 class="product-title">${p.name}</h1>
+                        <div class="product-brand"><i class="fas fa-tag"></i> ${p.brand}</div>
+                        <div class="rating">
+                            ${'<i class="fas fa-star" style="color: #fbbf24;"></i>'.repeat(Math.floor(p.rating))}
+                            <span style="font-weight: 600;">${p.rating.toFixed(1)} / 5.0</span>
+                            <span style="color: #666;">(${Math.floor(Math.random() * 500 + 100)} reviews)</span>
+                        </div>
+                        <div class="product-price">$${p.price.toFixed(2)}</div>
+                        <div class="stock-status">
+                            <i class="fas fa-check-circle"></i> In Stock (${p.stock} available)
+                        </div>
+                        <div class="product-description">${p.description}</div>
+                        
+                        ${Object.keys(specs).length > 0 ? `
+                            <div class="product-specs">
+                                <h3><i class="fas fa-clipboard-list"></i> Specifications</h3>
+                                ${Object.entries(specs).map(([key, value]) => `
+                                    <div class="spec-item">
+                                        <span class="spec-label">${key.replace(/_/g, ' ')}:</span>
+                                        <span class="spec-value">${value}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+
+                        <div class="quantity-selector">
+                            <span style="font-weight: 600; font-size: 1.1rem;">Quantity:</span>
+                            <button class="qty-btn" onclick="changeQty(-1)">-</button>
+                            <span class="qty-display" id="qtyDisplay">1</span>
+                            <button class="qty-btn" onclick="changeQty(1)">+</button>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-primary" onclick="addToCart()">
+                                <i class="fas fa-cart-plus"></i> Add to Cart
+                            </button>
+                            <button class="btn-secondary" onclick="buyNow()">
+                                <i class="fas fa-bolt"></i> Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function changeQty(change) {
+            quantity = Math.max(1, Math.min(currentProduct.stock, quantity + change));
+            document.getElementById('qtyDisplay').textContent = quantity;
+        }
+
+        function addToCart() {
+            const item = cart.find(i => i.id === currentProduct.id);
+            if (item) {
+                item.quantity += quantity;
+            } else {
+                cart.push({
+                    id: currentProduct.id,
+                    name: currentProduct.name,
+                    price: currentProduct.price,
+                    image: currentProduct.image_url,
+                    quantity: quantity
+                });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            alert(`✅ ${quantity} x ${currentProduct.name} added to cart!`);
+            quantity = 1;
+            document.getElementById('qtyDisplay').textContent = '1';
+        }
+
+        function buyNow() {
+            addToCart();
+            window.location.href = '/checkout';
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartBadge').textContent = count;
+        }
+    </script>
+</body>
+</html>
